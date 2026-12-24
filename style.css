@@ -1,0 +1,65 @@
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); }
+
+:root {
+  --ink: #121316;
+  --plate: #1e2025;
+  --warn: #ffc800;
+  --paper: #f6f4ec;
+  --rarity: var(--warn);
+  --stripes: repeating-linear-gradient(-45deg, var(--warn) 0 22px, var(--ink) 22px 44px);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: transparent; }
+body { font: 600 32px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: var(--paper); }
+body.test { background: #4b5560; }
+
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; --mid: 540px; }
+#stage.oben { --mid: 270px; }
+#stage.unten { --mid: 810px; }
+#sparks { position: absolute; inset: 0; pointer-events: none; }
+
+/* Kiste */
+#crate { position: absolute; left: 810px; top: calc(var(--mid) - 140px); width: 300px; height: 280px; opacity: 0; }
+#crate .box, #crate .lid { position: absolute; background: var(--plate); border: 8px solid var(--ink); overflow: hidden; }
+#crate .box { left: 15px; right: 15px; top: 85px; bottom: 0; border-radius: 0 0 14px 14px; display: grid; place-items: center; }
+#crate .lid { left: 0; right: 0; top: 20px; height: 70px; border-radius: 14px 14px 4px 4px; }
+#crate i { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: var(--stripes); }
+#crate b { font-weight: 800; font-size: 96px; color: var(--warn); padding-bottom: 28px; }
+#crate .glow { position: absolute; inset: 40px 30px 120px; background: var(--warn); border-radius: 50%; box-shadow: 0 0 120px 60px var(--warn); opacity: 0; }
+
+/* Spin-Fläche */
+#panel { position: absolute; left: 260px; width: 1400px; top: calc(var(--mid) - 215px); height: 430px; opacity: 0; background: var(--ink); border-radius: 18px; overflow: hidden; }
+#panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--stripes); }
+#panel header { display: flex; align-items: baseline; gap: 16px; padding: 30px 36px 0; height: 96px; white-space: nowrap; }
+#who { font-size: 52px; font-weight: 800; color: var(--warn); }
+#what { font-size: 38px; overflow: hidden; text-overflow: ellipsis; }
+#waiting { margin-left: auto; font-style: normal; font-size: 30px; color: #b9bdc4; }
+#window { position: relative; height: 230px; overflow: hidden; background: #08090a; }
+#reel { position: absolute; left: 0; top: 15px; display: flex; gap: 12px; will-change: transform; }
+.card { width: 220px; height: 200px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; background: linear-gradient(to top, color-mix(in srgb, var(--c) 38%, var(--plate)), var(--plate) 70%); border-bottom: 9px solid var(--c); border-radius: 8px; transition: opacity .3s; }
+.card .icon { font-size: 78px; line-height: 1; height: 80px; }
+.card img { height: 80px; max-width: 180px; object-fit: contain; }
+.card span { font-size: 28px; line-height: 1.05; }
+#needle { position: absolute; left: 697px; top: 0; bottom: 0; width: 6px; background: var(--paper); }
+#needle::before, #needle::after { content: ""; position: absolute; left: -13px; border: 16px solid transparent; }
+#needle::before { top: 0; border-top-color: var(--paper); }
+#needle::after { bottom: 0; border-bottom-color: var(--paper); }
+#result { height: 104px; display: flex; align-items: center; justify-content: center; gap: 24px; opacity: 0; background: var(--rarity); color: var(--ink); white-space: nowrap; }
+#rarity { font-size: 36px; }
+#prize { font-size: 64px; font-weight: 800; }
+#panel.won #needle { opacity: 0; }
+#panel.won .card:not(.winner) { opacity: .22; }
+
+/* Verlauf */
+#history { position: absolute; left: 610px; width: 700px; top: 180px; background: var(--ink); border-radius: 18px; padding: 44px 40px 32px; opacity: 0; overflow: hidden; }
+#history::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--stripes); }
+#history h2 { font-size: 48px; font-weight: 800; margin-bottom: 16px; }
+#history ol { list-style: none; padding: 0; }
+#history li { display: flex; justify-content: space-between; gap: 24px; padding: 10px 0; }
+#history li span:last-child { color: var(--c); text-align: right; }
+
+#error { position: absolute; left: 0; right: 0; top: 0; padding: 20px; background: #b3001b; color: #fff; }
+#testbar { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 20px; align-items: center; font-size: 24px; }
+#testbutton { font: inherit; font-weight: 800; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--warn); color: var(--ink); cursor: pointer; }

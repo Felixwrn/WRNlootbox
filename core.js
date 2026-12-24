@@ -1,0 +1,124 @@
+// Logik ohne Browser-Abhängigkeiten (wird auch von den Tests genutzt).
+(function (root) {
+  "use strict";
+
+  const SUB_IDS = new Set(["sub", "resub"]);
+  const GIFT_IDS = new Set(["subgift", "anonsubgift"]);
+  const ESCAPES = { s: " ", n: "\n", r: "\r", ":": ";", "\\": "\\" };
+
+  function parseIrc(line) {
+    const msg = { tags: {}, prefix: "", command: "", params: [] };
+    let rest = line;
+    if (rest[0] === "@") {
+      const end = rest.indexOf(" ");
+      for (const pair of rest.slice(1, end).split(";")) {
+        const eq = pair.indexOf("=");
+        const key = eq < 0 ? pair : pair.slice(0, eq);
+        const value = eq < 0 ? "" : pair.slice(eq + 1);
+        msg.tags[key] = value.replace(/\\(.?)/g, (_, c) => ESCAPES[c] ?? c);
+      }
+      rest = rest.slice(end + 1);
+    }
+    if (rest[0] === ":") {
+      const end = rest.indexOf(" ");
+      msg.prefix = rest.slice(1, end);
+      rest = rest.slice(end + 1);
+    }
+    const colon = rest.indexOf(" :");
+    const head = colon < 0 ? rest : rest.slice(0, colon);
+    const words = head.split(" ").filter(Boolean);
+    msg.command = words.shift() || "";
+    msg.params = words;
+    if (colon >= 0) msg.params.push(rest.slice(colon + 2));
+    return msg;
+  }
+
+  // USERNOTICE -> { id, name, text } oder null, wenn es kein Sub ist.
+  // "submysterygift" wird absichtlich ignoriert: Twitch schickt danach
+  // für jeden einzelnen verschenkten Sub noch ein eigenes "subgift".
+  function subFromNotice(msg, giftWinner) {
+    if (msg.command !== "USERNOTICE") return null;
+    const t = msg.tags;
+    const kind = t["msg-id"];
+    const sender = t["display-name"] || t.login || "Jemand";
+    if (SUB_IDS.has(kind)) {
+      const months = Number(t["msg-param-cumulative-months"]) || 1;
+      const text = kind === "resub" && months > 1
+        ? `ist seit ${months} Monaten dabei` : "hat abonniert";
+      return { id: t.id, name: sender, text };
+    }
+    if (GIFT_IDS.has(kind)) {
+      const anonymous = kind === "anonsubgift" || t.login === "ananonymousgifter";
+      const gifter = anonymous ? "Anonym" : sender;
+      const recipient = t["msg-param-recipient-display-name"]
+        || t["msg-param-recipient-user-name"] || "Jemand";
+      return giftWinner === "beschenkter"
+        ? { id: t.id, name: recipient, text: `bekommt einen Sub von ${gifter}` }
+        : { id: t.id, name: gifter, text: `schenkt ${recipient} einen Sub` };
+    }
+    return null;
+  }
+
+  // Chat-Befehle, nur für Streamer und Mods.
+  function commandFromChat(msg) {
+    if (msg.command !== "PRIVMSG") return null;
+    const t = msg.tags;
+    // Shared Chat: Nachrichten aus fremden Kanälen nicht beachten
+    if (t["source-room-id"] && t["source-room-id"] !== t["room-id"]) return null;
+    const allowed = t.mod === "1"
+      || /(^|,)(broadcaster|moderator|lead_moderator)\//.test(t.badges || "");
+    if (!allowed) return null;
+    const words = (msg.params[1] || "").replace(/[\u{E0000}-\u{E007F}]/gu, "").trim().split(/\s+/);
+    switch (words[0].toLowerCase()) {
+      case "!loot": {
+        const name = (words[1] || "").replace(/^@/, "").slice(0, 25);
+        return name ? { type: "spin", id: t.id, name } : null;
+      }
+      case "!loottest": return { type: "test", id: t.id };
+      case "!lootskip": return { type: "skip" };
+      case "!lootverlauf": return { type: "history" };
+      default: return null;
+    }
+  }
+
+  // Text -> gleichverteilte Zahl in [0, 1). Gleiche ID = gleiches Ergebnis,
+  // damit ein Neuladen des Overlays den Gewinn nicht verändert.
+  function hashToUnit(text) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) {
+      const c = text.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761);
+      b = Math.imul(b ^ c, 1597334677);
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)) / 2 ** 53;
+  }
+
+  function pickPrize(prizes, unit) {
+    const total = prizes.reduce((sum, p) => sum + p.chance, 0);
+    let left = unit * total;
+    for (const p of prizes) {
+      left -= p.chance;
+      if (left < 0) return p;
+    }
+    return prizes.filter((p) => p.chance > 0).pop();
+  }
+
+  function configError(cfg) {
+    if (!cfg) return "config.js konnte nicht geladen werden (fehlt ein Komma oder Anführungszeichen?)";
+    if (!/^\w+$/.test(cfg.kanal || "")) return "In config.js fehlt ein gültiger Kanalname";
+    if (!Array.isArray(cfg.preise) || !cfg.preise.length) return "In config.js stehen keine Preise";
+    for (const p of cfg.preise) {
+      if (!p || !p.name) return "Ein Preis in config.js hat keinen Namen";
+      if (!Number.isFinite(p.chance) || p.chance < 0) return `Preis "${p.name}": chance muss eine Zahl ab 0 sein`;
+      if (!Object.hasOwn(cfg.seltenheiten || {}, p.seltenheit)) return `Preis "${p.name}": unbekannte seltenheit "${p.seltenheit}"`;
+    }
+    if (!cfg.preise.some((p) => p.chance > 0)) return "Mindestens ein Preis braucht eine chance über 0";
+    return null;
+  }
+
+  const api = { parseIrc, subFromNotice, commandFromChat, hashToUnit, pickPrize, configError };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.LootCore = api;
+})(typeof window === "undefined" ? globalThis : window);

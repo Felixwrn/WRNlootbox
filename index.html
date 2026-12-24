@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WRN Lootbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="crate" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="lid"><i></i></div>
+    <div class="box"><i></i><b>WRN</b></div>
+  </div>
+  <section id="panel">
+    <header><strong id="who"></strong><span id="what"></span><em id="waiting"></em></header>
+    <div id="window"><div id="reel"></div><div id="needle"></div></div>
+    <footer id="result"><span id="rarity"></span><strong id="prize"></strong></footer>
+  </section>
+  <section id="history"><h2>Letzte Gewinne</h2><ol></ol></section>
+  <canvas id="sparks" width="1920" height="1080"></canvas>
+</div>
+<p id="error" hidden></p>
+<div id="testbar" hidden><button id="testbutton">Test-Spin</button><span id="status"></span></div>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>
