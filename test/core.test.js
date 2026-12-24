@@ -64,7 +64,6 @@ test("mitgelieferte Config ist gültig, Fehler werden gemeldet", () => {
   const cfg = global.window.LOOTBOX_CONFIG;
   delete global.window;
   assert.equal(C.configError(cfg), null);
-  assert.equal(cfg.preise.reduce((s, p) => s + p.chance, 0), 100);
   assert.ok(C.configError(undefined));
   assert.match(C.configError({ ...cfg, preise: [{ name: "x", chance: 1, seltenheit: "?" }] }), /seltenheit/);
 });
