@@ -7,15 +7,22 @@ Kein Login, kein Server, keine Installation: Das Overlay liest den öffentlichen
 
 ## In OBS einrichten
 
-1. Repo als ZIP herunterladen und entpacken.
-2. In OBS: Quellen > **+** > **Browser**.
-3. **Lokale Datei** anhaken und `index.html` auswählen.
-4. Breite **1920**, Höhe **1080**.
-5. **„Quelle herunterfahren, wenn nicht sichtbar"** und **„Browser aktualisieren, wenn Szene aktiv wird"** ausgeschaltet lassen, sonst gehen Subs verloren.
-6. Im Chat `!loottest` schreiben, dann läuft ein Test-Spin.
+| Seite | Adresse |
+| --- | --- |
+| Overlay für OBS | https://felixwrn.github.io/WRNlootbox/ |
+| Overlay testen | https://felixwrn.github.io/WRNlootbox/?test |
+| Letzte Gewinne | https://felixwrn.github.io/WRNlootbox/verlauf.html |
+
+1. In OBS: Quellen > **+** > **Browser**.
+2. „Lokale Datei" **nicht** anhaken und als URL die Overlay-Adresse eintragen.
+3. Breite **1920**, Höhe **1080**.
+4. **„Quelle herunterfahren, wenn nicht sichtbar"** und **„Browser aktualisieren, wenn Szene aktiv wird"** ausgeschaltet lassen, sonst gehen Subs verloren.
+5. Im Chat `!loottest` schreiben, dann läuft ein Test-Spin.
 
 Für mehrere Szenen dieselbe Quelle wiederverwenden („Vorhandene hinzufügen").
-Ohne OBS testen: `index.html` im Browser öffnen und `?test` an die Adresse hängen.
+
+Nach einer Änderung auf GitHub ein paar Minuten warten, bis Pages sie veröffentlicht hat.
+Dann in den Eigenschaften der Quelle „Cache der aktuellen Seite aktualisieren" klicken.
 
 ## Anpassen
 
@@ -25,10 +32,10 @@ Alles steht in [`config.js`](config.js): Kanal, Preise, Chancen, Farben, Positio
 
 `verlauf.html` zeigt die Gewinne mit Uhrzeit und Namenssuche. Es gibt zwei Wege:
 
-- **Im normalen Browser:** Datei doppelklicken und während des Streams offen lassen.
+- **Im normalen Browser:** Adresse öffnen und während des Streams offen lassen.
   Die Seite liest den Chat selbst mit und kommt auf dieselben Gewinne wie das Overlay.
   Sie kennt nur Subs, die ankommen, während sie offen ist, und merkt sie sich danach.
-- **In OBS:** `verlauf.html` als zweite Browser-Quelle (lokale Datei) anlegen, mit dem Auge
+- **In OBS:** die Verlauf-Adresse als zweite Browser-Quelle anlegen, mit dem Auge
   ausblenden und per Rechtsklick > **Interagieren** öffnen. Dort sieht sie auch die
   Gewinne, die das Overlay schon gespeichert hat.
 
