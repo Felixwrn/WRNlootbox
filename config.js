@@ -46,6 +46,7 @@ window.LOOTBOX_CONFIG = {
     { name: "Runde mit Felix",          icon: "🎮", seltenheit: "episch",      chance: 5 },
     { name: "Challenge bestimmen",      icon: "🔥", seltenheit: "episch",      chance: 4 },
     { name: "Nächstes Spiel bestimmen", icon: "👑", seltenheit: "legendaer",   chance: 2 },
-    { name: "1 Monat ",                 icon: "🗓️",  seltenheit: "mythisch",    chance: 1 },
+    // Deaktiviert. Zum Aktivieren die zwei Striche am Zeilenanfang entfernen:
+    // { name: "1 Monat ",                 icon: "🗓️",  seltenheit: "mythisch",    chance: 1 },
   ],
 };
