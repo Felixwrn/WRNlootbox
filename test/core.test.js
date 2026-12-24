@@ -35,6 +35,13 @@ test("Befehle nur für Streamer und Mods", () => {
   assert.equal(C.commandFromChat(chat("mod=1;room-id=1;source-room-id=2", "!loottest")), null);
 });
 
+test("Subs und !loot werden zu Spins, andere Nachrichten nicht", () => {
+  assert.equal(C.spinFromMessage(notice("msg-id=sub;id=1;display-name=Anna"), {}).name, "Anna");
+  assert.equal(C.spinFromMessage(chat("mod=1;id=2", "!loot Ben"), {}).name, "Ben");
+  assert.equal(C.spinFromMessage(chat("mod=1;id=3", "!loottest"), {}), null);
+  assert.equal(C.spinFromMessage(chat("mod=0;id=4", "hallo"), {}), null);
+});
+
 test("Verteilung entspricht den Chancen", () => {
   const prizes = [{ name: "a", chance: 90 }, { name: "nie", chance: 0 }, { name: "b", chance: 10 }];
   const n = 50000, count = { a: 0, b: 0, nie: 0 };

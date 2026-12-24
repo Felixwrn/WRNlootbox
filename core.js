@@ -105,6 +105,15 @@
     return prizes.filter((p) => p.chance > 0).pop();
   }
 
+  // Nachricht -> Spin { id, name, text } oder null (Sub oder "!loot Name")
+  function spinFromMessage(msg, cfg) {
+    const sub = subFromNotice(msg, cfg.geschenkGewinner);
+    if (sub) return sub;
+    const command = commandFromChat(msg);
+    return command && command.type === "spin"
+      ? { id: command.id, name: command.name, text: "öffnet eine Lootbox" } : null;
+  }
+
   function configError(cfg) {
     if (!cfg) return "config.js konnte nicht geladen werden (fehlt ein Komma oder Anführungszeichen?)";
     if (!/^\w+$/.test(cfg.kanal || "")) return "In config.js fehlt ein gültiger Kanalname";
@@ -118,7 +127,7 @@
     return null;
   }
 
-  const api = { parseIrc, subFromNotice, commandFromChat, hashToUnit, pickPrize, configError };
+  const api = { parseIrc, subFromNotice, commandFromChat, spinFromMessage, hashToUnit, pickPrize, configError };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LootCore = api;
 })(typeof window === "undefined" ? globalThis : window);

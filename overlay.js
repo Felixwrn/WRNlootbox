@@ -331,52 +331,14 @@
   // ---------- Twitch-Chat (anonym, nur lesen) ----------
   const setStatus = (text) => { $("status").textContent = text; };
 
-  function handle(line, socket) {
-    const msg = Core.parseIrc(line);
-    if (msg.command === "PING") return socket.send("PONG :" + (msg.params[0] || ""));
-    if (msg.command === "RECONNECT") return socket.drop();
-    if (msg.command === "ROOMSTATE") return setStatus(`Verbunden mit #${channel}`);
-    const sub = Core.subFromNotice(msg, cfg.geschenkGewinner);
-    if (sub) return enqueue(sub);
+  function handle(msg) {
+    const entry = Core.spinFromMessage(msg, cfg);
+    if (entry) return enqueue(entry);
     const command = Core.commandFromChat(msg);
     if (!command) return;
-    if (command.type === "spin") enqueue({ id: command.id, name: command.name, text: "öffnet eine Lootbox" });
     if (command.type === "test") testSpin(command.id);
     if (command.type === "skip" && skipCurrent) skipCurrent();
     if (command.type === "history") { historyWanted = true; work(); }
-  }
-
-  let retry = 0;
-  function connect() {
-    setStatus(`Verbinde mit #${channel} …`);
-    const socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
-    let lastData = Date.now();
-    let done = false;
-    // Eigener Ping, damit eine still abgerissene Verbindung auffällt
-    const heartbeat = setInterval(() => {
-      if (Date.now() - lastData > 75000) return socket.drop();
-      if (socket.readyState === WebSocket.OPEN) socket.send("PING :wrnlootbox");
-    }, 30000);
-    socket.drop = () => {
-      if (done) return;
-      done = true;
-      clearInterval(heartbeat);
-      socket.close();
-      setStatus("Verbindung getrennt, neuer Versuch …");
-      setTimeout(connect, Math.min(30000, 1000 * 2 ** retry++));
-    };
-    socket.onopen = () => {
-      socket.send("CAP REQ :twitch.tv/tags twitch.tv/commands");
-      socket.send("NICK justinfan" + (10000 + Math.floor(Math.random() * 80000)));
-      socket.send("JOIN #" + channel);
-    };
-    socket.onmessage = (event) => {
-      if (done) return;
-      lastData = Date.now();
-      retry = 0;
-      for (const line of String(event.data).split("\r\n")) if (line) handle(line, socket);
-    };
-    socket.onclose = socket.drop;
   }
 
   function testSpin(id) {
@@ -388,6 +350,6 @@
     $("testbutton").onclick = () => testSpin();
   }
 
-  connect();
+  window.LootChat.connect(channel, { onMessage: handle, onStatus: setStatus });
   work();
 })();

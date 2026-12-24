@@ -21,6 +21,20 @@ Ohne OBS testen: `index.html` im Browser öffnen und `?test` an die Adresse hän
 
 Alles steht in [`config.js`](config.js): Kanal, Preise, Chancen, Farben, Position, Lautstärke, Dauer.
 
+## Letzte Gewinne ansehen
+
+`verlauf.html` zeigt die Gewinne mit Uhrzeit und Namenssuche. Es gibt zwei Wege:
+
+- **Im normalen Browser:** Datei doppelklicken und während des Streams offen lassen.
+  Die Seite liest den Chat selbst mit und kommt auf dieselben Gewinne wie das Overlay.
+  Sie kennt nur Subs, die ankommen, während sie offen ist, und merkt sie sich danach.
+- **In OBS:** `verlauf.html` als zweite Browser-Quelle (lokale Datei) anlegen, mit dem Auge
+  ausblenden und per Rechtsklick > **Interagieren** öffnen. Dort sieht sie auch die
+  Gewinne, die das Overlay schon gespeichert hat.
+
+Nach Änderungen an `config.js` Overlay **und** Verlauf neu laden, sonst zeigen sie
+unterschiedliche Gewinne an.
+
 ## Was zählt als Sub?
 
 | Ereignis | Spins |
