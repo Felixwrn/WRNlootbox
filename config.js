@@ -19,17 +19,18 @@ window.LOOTBOX_CONFIG = {
 
   // Dauer in Sekunden
   spinDauer: 7,
-  gewinnAnzeige: 6,
+  gewinnAnzeige: 3,
   // Wenn mehr als 3 Spins warten (z. B. Gift-Bombe), geht es schneller:
   spinDauerSchnell: 3,
-  gewinnAnzeigeSchnell: 2.5,
+  gewinnAnzeigeSchnell: 1.5,
 
   // Seltenheiten: Name und Farbe
   seltenheiten: {
     gewoehnlich: { name: "Gewöhnlich", farbe: "#a9b0b8" },
     selten:      { name: "Selten",     farbe: "#38a8ff" },
     episch:      { name: "Episch",     farbe: "#e052ff" },
-    legendaer:   { name: "Legendär",   farbe: "#ffc800" },
+    legendaer:   { name: "Legendär",   farbe: "#ff7b00" },
+    mythisch:    { name: "Mythisch",   farbe: "#ffc800" }
   },
 
   // Preise. "chance" ist ein Gewicht: höher = kommt öfter.
@@ -45,5 +46,6 @@ window.LOOTBOX_CONFIG = {
     { name: "Runde mit Felix",          icon: "🎮", seltenheit: "episch",      chance: 5 },
     { name: "Challenge bestimmen",      icon: "🔥", seltenheit: "episch",      chance: 4 },
     { name: "Nächstes Spiel bestimmen", icon: "👑", seltenheit: "legendaer",   chance: 2 },
+    { name: "1 Monat ",                 icon: "🗓️",  seltenheit: "mythisch",    chance: 1 },
   ],
 };
