@@ -16,6 +16,8 @@ body { font: 600 32px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color:
 body.test { background: #4b5560; }
 
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; --mid: 540px; }
+#stage.idle { display: none; }
+#refresh { position: absolute; inset: 0; pointer-events: none; }
 #stage.oben { --mid: 270px; }
 #stage.unten { --mid: 810px; }
 #sparks { position: absolute; inset: 0; pointer-events: none; }
@@ -38,7 +40,11 @@ body.test { background: #4b5560; }
 #waiting { margin-left: auto; font-style: normal; font-size: 30px; color: #b9bdc4; }
 #window { position: relative; height: 230px; overflow: hidden; background: #08090a; }
 #reel { position: absolute; left: 0; top: 15px; display: flex; gap: 12px; will-change: transform; }
-.card { width: 220px; height: 200px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; background: linear-gradient(to top, color-mix(in srgb, var(--c) 38%, var(--plate)), var(--plate) 70%); border-bottom: 9px solid var(--c); border-radius: 8px; transition: opacity .3s; }
+.card { width: 220px; height: 200px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; background: var(--plate); border-bottom: 9px solid var(--c); border-radius: 8px; transition: opacity .3s; }
+/* ältere OBS-Versionen kennen color-mix nicht */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .card { background: linear-gradient(to top, color-mix(in srgb, var(--c) 38%, var(--plate)), var(--plate) 70%); }
+}
 .card .icon { font-size: 78px; line-height: 1; height: 80px; }
 .card img { height: 80px; max-width: 180px; object-fit: contain; }
 .card span { font-size: 28px; line-height: 1.05; }

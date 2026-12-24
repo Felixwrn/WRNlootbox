@@ -122,10 +122,28 @@
   async function play(el, frames, options) {
     const anim = el.animate(frames, { fill: "forwards", easing: "ease-out", ...options });
     running.add(anim);
-    try { await anim.finished; } catch { /* abgebrochen durch Skip */ }
+    // Der Timer sichert ab, falls der Browser in OBS das Ende nicht meldet
+    // (z. B. nach einem Szenenwechsel). Sonst bliebe das Overlay stehen.
+    await Promise.race([
+      anim.finished.catch(() => { /* abgebrochen durch Skip */ }),
+      sleep(options.duration + 400),
+    ]);
     running.delete(anim);
   }
+  function showStage() {
+    stage.classList.remove("idle");
+  }
+  // OBS behält manchmal das letzte Bild, wenn sich danach nichts mehr ändert.
+  // Deshalb nach dem Ausblenden noch ein paar unsichtbare Neuzeichnungen auslösen.
+  async function forceRepaint() {
+    for (let i = 0; i < 6; i++) {
+      $("refresh").style.background = i % 2 ? "transparent" : "rgba(0,0,0,.004)";
+      await sleep(80);
+    }
+  }
   function resetStage() {
+    stage.classList.add("idle");
+    forceRepaint();
     for (const el of [$("crate"), $("panel"), $("reel"), $("result"), $("history"), ...$("crate").children]) {
       el.getAnimations().forEach((a) => a.cancel());
     }
@@ -266,6 +284,7 @@
         };
       });
       showWaiting();
+      showStage();
       try {
         await spin(entry, queue.length > 3, () => skipped);
       } catch (error) {
@@ -302,6 +321,7 @@
       rows.push(li);
     }
     $("history").querySelector("ol").replaceChildren(...rows);
+    showStage();
     await play($("history"), [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
     await sleep(12000);
     await play($("history"), [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
