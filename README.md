@@ -53,6 +53,23 @@ unterschiedliche Gewinne an.
 Automatische Verlängerungen, die niemand im Chat teilt, sind dort nicht sichtbar.
 Dasselbe gilt für Subs, während OBS geschlossen ist. Dafür gibt es `!loot Name`.
 
+## Los-Topf
+
+1. Im Chat `/followers` schreiben (Follower-Modus).
+2. `!topf 42 VIP für eine Woche` startet den Topf mit der Zahl 42 und dem Preis.
+3. Wer genau `42` in den Chat schreibt, ist einmal dabei. Das Overlay zeigt Zahl, Preis und Anzahl der Lose.
+4. `!topfziehen` schließt den Topf und lost den Gewinner aus. Noch einmal `!topfziehen` zieht jemand anderen.
+5. Mit `/followersoff` den Follower-Modus wieder ausschalten.
+
+Ohne Preis (`!topf 42`) gewinnt man einen Lootbox-Spin. Ohne Zahl gilt die aus `config.js`.
+Der Streamer selbst kommt nicht in den Topf.
+
+Der Chat verrät nicht, wer folgt. Deshalb zählen Lose nur bei eingeschaltetem Follower-Modus,
+dann lässt Twitch selbst nur Follower schreiben. Ausnahmen, die Twitch dort macht (z. B. Mods),
+kann das Overlay nicht erkennen. Mit `nurFollower: false` in `config.js` darf jeder mitmachen.
+
+Die Verlauf-Seite im normalen Browser trägt einen Los-Topf nur ein, wenn sie von Anfang an offen war.
+
 ## Chat-Befehle (nur Streamer und Mods)
 
 | Befehl | Wirkung |
@@ -61,6 +78,9 @@ Dasselbe gilt für Subs, während OBS geschlossen ist. Dafür gibt es `!loot Nam
 | `!loottest` | Test-Spin, landet nicht im Verlauf |
 | `!lootskip` | Aktuellen Spin überspringen, der Gewinn zählt trotzdem |
 | `!lootverlauf` | Die letzten 10 Gewinne einblenden |
+| `!topf Zahl Preis` | Los-Topf starten |
+| `!topfziehen` | Gewinner ziehen |
+| `!topfstop` | Los-Topf ohne Ziehung abbrechen |
 
 ## Tests
 

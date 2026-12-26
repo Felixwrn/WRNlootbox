@@ -19,7 +19,7 @@
     try {
       const list = JSON.parse(localStorage.getItem(key(name)));
       return Array.isArray(list)
-        ? list.filter((e) => e && e.prize && Object.hasOwn(cfg.seltenheiten, e.prize.seltenheit)) : [];
+        ? list.filter((e) => e && e.prize && Core.rarityOf(e.prize, cfg)) : [];
     } catch { return []; }
   }
   let log = load("log");
@@ -36,11 +36,24 @@
       : seconds("spinDauer", 7) + seconds("gewinnAnzeige", 6) + 2400);
   }
 
+  // Fehlen Lose (Seite zu spät geöffnet oder Verbindung kurz weg), könnte ein
+  // falscher Gewinner herauskommen. Dann lieber keinen Los-Topf eintragen.
+  let raffle = Core.createRaffle(cfg);
+
   function onMessage(msg) {
-    const entry = Core.spinFromMessage(msg, cfg);
+    const event = raffle.handle(msg);
+    if (event && event.draw) {
+      const win = Core.raffleWin(event.draw);
+      return add(win || Core.raffleSpin(event.draw), win && win.prize, win ? 1 : 2);
+    }
+    add(Core.spinFromMessage(msg, cfg));
+  }
+  // spins: 2 = erst die Ziehung, dann noch die Lootbox abwarten
+  function add(entry, prize, spins = 1) {
     if (!entry || !entry.id || log.some((e) => e.id === entry.id)) return;
-    const prize = Core.pickPrize(cfg.preise, Core.hashToUnit(entry.id));
-    log = [{ id: entry.id, name: entry.name, prize, at: finishTime() }, ...log].slice(0, 500);
+    prize ||= Core.pickPrize(cfg.preise, Core.hashToUnit(entry.id));
+    const at = finishTime() + (spins - 1) * (seconds("spinDauer", 7) + seconds("gewinnAnzeige", 6) + 2400);
+    log = [{ id: entry.id, name: entry.name, prize, at }, ...log].slice(0, 500);
     try { localStorage.setItem(key("log"), JSON.stringify(log)); } catch { /* ohne Speicher weiter */ }
     render();
   }
@@ -60,7 +73,7 @@
     return node;
   }
   function row(win) {
-    const rarity = cfg.seltenheiten[win.prize.seltenheit];
+    const rarity = Core.rarityOf(win.prize, cfg);
     const li = document.createElement("li");
     li.style.setProperty("--c", rarity.farbe);
     const icon = el("div", "icon");
@@ -102,5 +115,6 @@
   $("search").addEventListener("input", render);
   setInterval(render, 1000);
   render();
-  window.LootChat.connect(channel, { onMessage, onStatus: (text) => { $("status").textContent = text; } });
+  window.LootChat.connect(channel, { onMessage, onDisconnect: () => { raffle = Core.createRaffle(cfg); },
+    onStatus: (text) => { $("status").textContent = text; } });
 })();

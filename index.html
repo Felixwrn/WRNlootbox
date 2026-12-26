@@ -8,6 +8,12 @@
 </head>
 <body>
 <div id="refresh"></div>
+<div id="raffle" hidden>
+  <h2>Los-Topf</h2>
+  <p>Schreib <b id="raffle-number"></b> in den Chat</p>
+  <p id="raffle-prize"></p>
+  <p id="raffle-count"></p>
+</div>
 <div id="stage" class="idle">
   <div id="crate" aria-hidden="true">
     <div class="glow"></div>
@@ -23,7 +29,7 @@
   <canvas id="sparks" width="1920" height="1080"></canvas>
 </div>
 <p id="error" hidden></p>
-<div id="testbar" hidden><button id="testbutton">Test-Spin</button><span id="status"></span></div>
+<div id="testbar" hidden><button id="testbutton">Test-Spin</button><button id="testraffle">Test-Los-Topf</button><span id="status"></span></div>
 <script src="config.js"></script>
 <script src="core.js"></script>
 <script src="chat.js"></script>

@@ -47,7 +47,7 @@ body.test { background: #4b5560; }
 }
 .card .icon { font-size: 78px; line-height: 1; height: 80px; }
 .card img { height: 80px; max-width: 180px; object-fit: contain; }
-.card span { font-size: 28px; line-height: 1.05; }
+.card span { max-width: 100%; overflow-wrap: anywhere; font-size: 28px; line-height: 1.05; }
 #needle { position: absolute; left: 697px; top: 0; bottom: 0; width: 6px; background: var(--paper); }
 #needle::before, #needle::after { content: ""; position: absolute; left: -13px; border: 16px solid transparent; }
 #needle::before { top: 0; border-top-color: var(--paper); }
@@ -57,6 +57,16 @@ body.test { background: #4b5560; }
 #prize { font-size: 64px; font-weight: 800; }
 #panel.won #needle { opacity: 0; }
 #panel.won .card:not(.winner) { opacity: .22; }
+
+/* Los-Topf */
+#raffle { position: absolute; width: 440px; padding: 38px 28px 24px; background: var(--ink); border-radius: 18px; overflow: hidden; }
+#raffle::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--stripes); }
+#raffle h2 { font-size: 30px; font-weight: 600; color: #b9bdc4; }
+#raffle > p:nth-of-type(1) { font-size: 40px; margin: 4px 0 14px; }
+#raffle-number { font-weight: 800; font-size: 64px; line-height: 1; color: var(--warn); }
+#raffle-prize { overflow-wrap: anywhere; margin-bottom: 8px; }
+#raffle-count { color: #b9bdc4; }
+#raffle.blocked #raffle-count { color: var(--warn); }
 
 /* Verlauf */
 #history { position: absolute; left: 610px; width: 700px; top: 180px; background: var(--ink); border-radius: 18px; padding: 44px 40px 32px; opacity: 0; overflow: hidden; }
@@ -68,4 +78,4 @@ body.test { background: #4b5560; }
 
 #error { position: absolute; left: 0; right: 0; top: 0; padding: 20px; background: #b3001b; color: #fff; }
 #testbar { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 20px; align-items: center; font-size: 24px; }
-#testbutton { font: inherit; font-weight: 800; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--warn); color: var(--ink); cursor: pointer; }
+#testbar button { font: inherit; font-weight: 800; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--warn); color: var(--ink); cursor: pointer; }

@@ -19,15 +19,28 @@
   // ---------- Darstellung ----------
   const stage = $("stage");
   if (cfg.position === "oben" || cfg.position === "unten") stage.classList.add(cfg.position);
+  const raffleCorner = String((cfg.losTopf || {}).position);
   function fit() {
-    stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`;
+    const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${scale})`;
+    // Los-Topf klebt mit 40px Abstand in seiner Ecke der 1920x1080-Fläche
+    const [y, x] = /^(oben|unten)-(links|rechts)$/.test(raffleCorner) ? raffleCorner.split("-") : ["oben", "rechts"];
+    const box = $("raffle").style;
+    box.transform = `scale(${scale})`;
+    box.transformOrigin = "0 0";
+    box.left = (x === "links" ? 40 : 1920 - 440 - 40) * scale + "px";
+    box.top = y === "oben" ? 40 * scale + "px" : "auto";
+    if (y === "unten") {
+      box.transformOrigin = "0 100%";
+      box.bottom = innerHeight - 1040 * scale + "px";
+    }
   }
   addEventListener("resize", fit);
   fit();
 
   const CARD = 232; // Kartenbreite + Abstand
   const WINNER_AT = 50;
-  const rarityOf = (prize) => cfg.seltenheiten[prize.seltenheit];
+  const rarityOf = (prize) => Core.rarityOf(prize, cfg);
 
   function card(prize) {
     const el = document.createElement("div");
@@ -151,17 +164,23 @@
   }
 
   async function spin(entry, fast, isSkipped) {
-    const prize = entry.prize;
+    // Beim Los-Topf stehen Namen statt Preise auf den Karten
+    const raffle = entry.names;
+    const nameCard = (name) => ({ topf: true, name, icon: "🎟️" });
+    const prize = raffle ? nameCard(entry.name) : entry.prize;
     const rarity = rarityOf(prize);
-    $("who").textContent = entry.name;
+    $("who").textContent = raffle ? "Los-Topf" : entry.name;
     $("what").textContent = entry.text;
-    $("rarity").textContent = rarity.name;
+    $("rarity").textContent = raffle ? "Gewonnen hat" : rarity.name;
     $("prize").textContent = prize.name;
+    const filler = () => raffle
+      ? nameCard(raffle[Math.floor(Math.random() * raffle.length)])
+      : Core.pickPrize(cfg.preise, Math.random());
     $("panel").style.setProperty("--rarity", rarity.farbe);
 
     const cards = [];
     for (let i = 0; i < WINNER_AT + 6; i++) {
-      cards.push(card(i === WINNER_AT ? prize : Core.pickPrize(cfg.preise, Math.random())));
+      cards.push(card(i === WINNER_AT ? prize : filler()));
     }
     cards[WINNER_AT].classList.add("winner");
     $("reel").replaceChildren(...cards);
@@ -213,9 +232,9 @@
     $("panel").classList.add("won");
     play($("reel"), [{ transform: `translateX(${target}px)` }, { transform: `translateX(${700 - WINNER_AT * CARD - 110}px)` }], { duration: 300 });
     play($("result"), [{ opacity: 0, transform: "translateY(100%)" }, { opacity: 1, transform: "none" }], { duration: 300 });
-    const share = prize.chance / cfg.preise.reduce((s, p) => s + p.chance, 0);
-    sounds.win(share <= 0.06);
-    burst(rarity.farbe, share <= 0.06 ? 220 : 70);
+    const big = raffle || prize.chance / cfg.preise.reduce((s, p) => s + p.chance, 0) <= 0.06;
+    sounds.win(big);
+    burst(rarity.farbe, big ? 220 : 70);
     await Promise.race([sleep(fast ? seconds("gewinnAnzeigeSchnell", 2.5) : seconds("gewinnAnzeige", 6)), entry.skipSignal]);
     if (isSkipped()) return;
     await play($("panel"), [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(40px)" }], { duration: 300, easing: "ease-in" });
@@ -233,7 +252,7 @@
       try { localStorage.setItem(`wrnlootbox.${channel}.${key}`, JSON.stringify(value)); } catch { /* ohne Speicher weiter */ }
     },
   };
-  const valid = (e) => e && e.prize && Object.hasOwn(cfg.seltenheiten, e.prize.seltenheit);
+  const valid = (e) => e && (e.names || (e.prize && rarityOf(e.prize)));
   const queue = store.load("queue").filter(valid);
   let wins = store.load("wins").filter(valid);
   const seen = new Set([...queue, ...wins].map((e) => e.id));
@@ -245,11 +264,12 @@
     $("waiting").textContent = queue.length > 1 ? `noch ${queue.length - 1} in der Warteschlange` : "";
   };
 
-  function enqueue({ id, name, text, test = false }) {
+  function enqueue({ id, name, text, names, prize, test = false }) {
     id ||= `${Date.now()}-${Math.random()}`;
     if (seen.has(id)) return;
     seen.add(id);
-    queue.push({ id, name, text, test, prize: Core.pickPrize(cfg.preise, Core.hashToUnit(id)) });
+    if (!names) prize = Core.pickPrize(cfg.preise, Core.hashToUnit(id));
+    queue.push({ id, name, text, names, prize, test });
     saveQueue();
     showWaiting();
     work();
@@ -293,7 +313,7 @@
       skipCurrent = null;
       resetStage();
       queue.shift();
-      if (!entry.test) {
+      if (!entry.test && entry.prize) {
         const { id, name, prize } = entry;
         wins = [{ id, name, prize, at: Date.now() }, ...wins].slice(0, 200);
         store.save("wins", wins);
@@ -331,7 +351,48 @@
   // ---------- Twitch-Chat (anonym, nur lesen) ----------
   const setStatus = (text) => { $("status").textContent = text; };
 
+  // ---------- Los-Topf ----------
+  const raffle = Core.createRaffle(cfg, store.load("topf")[0]);
+  let raffleSave;
+  function showRaffle() {
+    const state = raffle.state;
+    $("raffle").hidden = !(state && state.open);
+    if (state && state.open) {
+      const count = state.entries.length;
+      $("raffle-number").textContent = state.number;
+      $("raffle-prize").textContent = "Zu gewinnen: " + (state.prize || "ein Lootbox-Spin");
+      $("raffle-count").textContent = raffle.blocked ? "Startet, sobald der Follower-Modus an ist (/followers)"
+        : count === 1 ? "1 Los im Topf" : `${count} Lose im Topf`;
+      $("raffle").classList.toggle("blocked", raffle.blocked);
+    } else {
+      forceRepaint();
+    }
+  }
+  function handleRaffle(msg) {
+    const event = raffle.handle(msg);
+    if (!event) return;
+    showRaffle();
+    // gebündelt speichern, damit viele Lose auf einmal nicht bremsen
+    raffleSave ||= setTimeout(() => {
+      raffleSave = null;
+      store.save("topf", raffle.state ? [raffle.state] : []);
+    }, 300);
+    if (event.draw) announce(event.draw);
+  }
+  function announce(draw, test = false) {
+    const count = draw.names.length;
+    const lose = count === 1 ? "1 Los" : `${count} Lose`;
+    // Für die Rolle reichen ein paar zufällige Namen
+    const names = Array.from({ length: Math.min(60, count) }, () => draw.names[Math.floor(Math.random() * count)]);
+    const win = Core.raffleWin(draw);
+    enqueue({ id: draw.id, name: draw.name, names, prize: win && win.prize, test,
+      text: `${lose}, zu gewinnen: ${draw.prize || "ein Lootbox-Spin"}` });
+    const spin = Core.raffleSpin(draw);
+    if (spin) enqueue({ ...spin, test });
+  }
+
   function handle(msg) {
+    handleRaffle(msg);
     const entry = Core.spinFromMessage(msg, cfg);
     if (entry) return enqueue(entry);
     const command = Core.commandFromChat(msg);
@@ -348,8 +409,11 @@
     document.body.classList.add("test");
     $("testbar").hidden = false;
     $("testbutton").onclick = () => testSpin();
+    $("testraffle").onclick = () => announce({ id: `test-${Date.now()}`, name: "TestGewinner",
+      names: ["TestGewinner", "Anna", "Ben", "Cem", "Dana", "Emil"], prize: "Testpreis" }, true);
   }
 
+  showRaffle();
   window.LootChat.connect(channel, { onMessage: handle, onStatus: setStatus });
   work();
 })();

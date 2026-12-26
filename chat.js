@@ -1,12 +1,12 @@
 // Anonyme Verbindung zum Twitch-Chat (nur lesen), für Overlay und Verlauf.
 (function () {
   "use strict";
-  function connect(channel, { onMessage, onStatus }) {
+  function connect(channel, { onMessage, onStatus, onDisconnect = () => {} }) {
     function receive(line, socket) {
       const msg = window.LootCore.parseIrc(line);
       if (msg.command === "PING") return socket.send("PONG :" + (msg.params[0] || ""));
       if (msg.command === "RECONNECT") return socket.drop();
-      if (msg.command === "ROOMSTATE") return onStatus(`Verbunden mit #${channel}`);
+      if (msg.command === "ROOMSTATE") onStatus(`Verbunden mit #${channel}`);
       onMessage(msg);
     }
 
@@ -26,6 +26,7 @@
         done = true;
         clearInterval(heartbeat);
         socket.close();
+        onDisconnect();
         onStatus("Verbindung getrennt, neuer Versuch …");
         setTimeout(open, Math.min(30000, 1000 * 2 ** retry++));
       };

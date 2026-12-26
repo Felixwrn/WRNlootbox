@@ -24,6 +24,23 @@ window.LOOTBOX_CONFIG = {
   spinDauerSchnell: 3,
   gewinnAnzeigeSchnell: 1.5,
 
+  // Los-Topf: Wer die Zahl in den Chat schreibt, ist dabei. Starten im Chat:
+  //   !topf 42 VIP für eine Woche   (Zahl und Preis)
+  //   !topfziehen                   (Gewinner ziehen)
+  //   !topfstop                     (abbrechen)
+  losTopf: {
+    // true = Lose zählen nur, solange im Chat der Follower-Modus an ist
+    // (Chat-Befehl /followers). false = jeder darf mitmachen.
+    nurFollower: true,
+    // Zahl, wenn du beim Starten keine angibst
+    zahl: 42,
+    // Preis, wenn du beim Starten keinen angibst. Leer lassen ("") = der
+    // Gewinner bekommt automatisch einen Lootbox-Spin.
+    preis: "",
+    // Ecke der Anzeige: "oben-links", "oben-rechts", "unten-links", "unten-rechts"
+    position: "oben-rechts",
+  },
+
   // Seltenheiten: Name und Farbe
   seltenheiten: {
     gewoehnlich: { name: "Gewöhnlich", farbe: "#a9b0b8" },

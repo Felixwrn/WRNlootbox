@@ -67,3 +67,52 @@ test("mitgelieferte Config ist gültig, Fehler werden gemeldet", () => {
   assert.ok(C.configError(undefined));
   assert.match(C.configError({ ...cfg, preise: [{ name: "x", chance: 1, seltenheit: "?" }] }), /seltenheit/);
 });
+
+const say = (user, text, extra = "") => chat(`user-id=${user};display-name=${user};id=m${extra}`, text);
+const mode = (value) => C.parseIrc(`@followers-only=${value} :tmi.twitch.tv ROOMSTATE #felixwrn`);
+
+test("Los-Topf: nur richtige Zahl, einmal pro Person, nur im Follower-Modus", () => {
+  const r = C.createRaffle({ losTopf: { nurFollower: true, zahl: 7 } });
+  r.handle(say("a", "42"));
+  r.handle(chat("mod=1;id=s", "!topf 42 VIP für eine Woche"));
+  assert.deepEqual([r.state.number, r.state.prize], ["42", "VIP für eine Woche"]);
+  r.handle(say("a", "42"));
+  assert.equal(r.state.entries.length, 0, "Follower-Modus aus");
+  r.handle(mode(0));
+  for (const m of [say("a", "42"), say("a", "42"), say("b", " 42 "), say("c", "43"), say("d", "42 bitte"),
+    say("e", "42", ";badges=broadcaster/1"), say("f", "42", ";room-id=1;source-room-id=2")]) r.handle(m);
+  assert.deepEqual(r.state.entries.map((e) => e[0]), ["a", "b"]);
+  r.handle(chat("mod=0;id=x", "!topfziehen"));
+  r.handle(chat("mod=1;id=y", "!topf 99"));
+  assert.equal(r.state.number, "42", "laufender Topf wird nicht überschrieben");
+  r.handle(mode(-1));
+  r.handle(say("g", "42"));
+  assert.equal(r.state.entries.length, 2);
+  const first = r.handle(chat("mod=1;id=z1", "!topfziehen")).draw;
+  const second = r.handle(chat("mod=1;id=z2", "!topfziehen")).draw;
+  assert.deepEqual([first.name, second.name].sort(), ["a", "b"]);
+  assert.equal(r.handle(chat("mod=1;id=z3", "!topfziehen")), null, "Topf leer");
+  r.handle(chat("mod=1;id=s2", "!topf"));
+  assert.deepEqual([r.state.number, r.state.prize, r.state.entries.length], ["7", "", 0]);
+  r.handle(chat("mod=1", "!topfstop"));
+  assert.equal(r.state, null);
+});
+
+test("Los-Topf: Ziehung ist fair und unabhängig von der Reihenfolge", () => {
+  const { randomUUID } = require("node:crypto");
+  const users = ["101", "102", "103", "104", "105"];
+  const draw = (order, id) => {
+    const r = C.createRaffle({ losTopf: { nurFollower: false } });
+    r.handle(chat("mod=1;id=s", "!topf 1"));
+    order.forEach((u) => r.handle(say(u, "1")));
+    return r.handle(chat(`mod=1;id=${id}`, "!topfziehen")).draw.name;
+  };
+  const n = 20000, hits = {};
+  for (let i = 0; i < n; i++) {
+    const id = randomUUID();
+    const name = draw(users, id);
+    if (i < 200) assert.equal(draw([...users].reverse(), id), name);
+    hits[name] = (hits[name] || 0) + 1;
+  }
+  for (const u of users) assert.ok(Math.abs(hits[u] / n - 0.2) < 0.02, `${u}: ${hits[u] / n}`);
+});
