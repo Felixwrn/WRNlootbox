@@ -23,6 +23,7 @@
   function fit() {
     const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
     stage.style.transform = `scale(${scale})`;
+    $("notice").style.transform = `translateX(-50%) scale(${scale})`;
     // Los-Topf klebt mit 40px Abstand in seiner Ecke der 1920x1080-Fläche
     const [y, x] = /^(oben|unten)-(links|rechts)$/.test(raffleCorner) ? raffleCorner.split("-") : ["oben", "rechts"];
     const box = $("raffle").style;
@@ -391,12 +392,30 @@
     if (spin) enqueue({ ...spin, test });
   }
 
+  // Bleibt nach !lootaus auch über ein Neuladen hinweg aus
+  let enabled = !store.load("aus")[0];
+  let noticeTimer;
+  function notify(text) {
+    $("notice").textContent = text;
+    $("notice").hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      $("notice").hidden = true;
+      forceRepaint();
+    }, 4000);
+  }
+
   function handle(msg) {
     handleRaffle(msg);
-    const entry = Core.spinFromMessage(msg, cfg);
+    const entry = Core.spinFromMessage(msg, cfg, enabled);
     if (entry) return enqueue(entry);
     const command = Core.commandFromChat(msg);
     if (!command) return;
+    if (command.type === "enable") {
+      enabled = command.on;
+      store.save("aus", enabled ? [] : [true]);
+      notify(enabled ? "Lootboxen sind an" : "Lootboxen sind aus");
+    }
     if (command.type === "test") testSpin(command.id);
     if (command.type === "skip" && skipCurrent) skipCurrent();
     if (command.type === "history") { historyWanted = true; work(); }

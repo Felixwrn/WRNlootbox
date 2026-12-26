@@ -39,6 +39,9 @@
   // Fehlen Lose (Seite zu spät geöffnet oder Verbindung kurz weg), könnte ein
   // falscher Gewinner herauskommen. Dann lieber keinen Los-Topf eintragen.
   let raffle = Core.createRaffle(cfg);
+  // Gleicher Schalter wie im Overlay (!lootaus / !lootan)
+  let enabled = true;
+  try { enabled = !(JSON.parse(localStorage.getItem(key("aus"))) || [])[0]; } catch { /* dann eben an */ }
 
   function onMessage(msg) {
     const event = raffle.handle(msg);
@@ -46,7 +49,13 @@
       const win = Core.raffleWin(event.draw);
       return add(win || Core.raffleSpin(event.draw), win && win.prize, win ? 1 : 2);
     }
-    add(Core.spinFromMessage(msg, cfg));
+    const command = Core.commandFromChat(msg);
+    if (command && command.type === "enable") {
+      enabled = command.on;
+      try { localStorage.setItem(key("aus"), JSON.stringify(enabled ? [] : [true])); } catch { /* ohne Speicher weiter */ }
+      return;
+    }
+    add(Core.spinFromMessage(msg, cfg, enabled));
   }
   // spins: 2 = erst die Ziehung, dann noch die Lootbox abwarten
   function add(entry, prize, spins = 1) {

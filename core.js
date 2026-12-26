@@ -79,6 +79,8 @@
         return name ? { type: "spin", id: t.id, name } : null;
       }
       case "!loottest": return { type: "test", id: t.id };
+      case "!lootaus": return { type: "enable", on: false };
+      case "!lootan": return { type: "enable", on: true };
       case "!lootskip": return { type: "skip" };
       case "!lootverlauf": return { type: "history" };
       case "!topf": {
@@ -116,10 +118,11 @@
     return prizes.filter((p) => p.chance > 0).pop();
   }
 
-  // Nachricht -> Spin { id, name, text } oder null (Sub oder "!loot Name")
-  function spinFromMessage(msg, cfg) {
+  // Nachricht -> Spin { id, name, text } oder null (Sub oder "!loot Name").
+  // Mit !lootaus lösen Subs nichts aus, "!loot Name" geht weiterhin.
+  function spinFromMessage(msg, cfg, enabled = true) {
     const sub = subFromNotice(msg, cfg.geschenkGewinner);
-    if (sub) return sub;
+    if (sub) return enabled ? sub : null;
     const command = commandFromChat(msg);
     return command && command.type === "spin"
       ? { id: command.id, name: command.name, text: "öffnet eine Lootbox" } : null;

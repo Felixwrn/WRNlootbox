@@ -75,12 +75,19 @@ Die Verlauf-Seite im normalen Browser trägt einen Los-Topf nur ein, wenn sie vo
 | Befehl | Wirkung |
 | --- | --- |
 | `!loot Name` | Ein echter Spin für diese Person |
+| `!lootaus` | Lootboxen ausschalten: neue Subs lösen keinen Spin aus |
+| `!lootan` | Lootboxen wieder einschalten |
 | `!loottest` | Test-Spin, landet nicht im Verlauf |
 | `!lootskip` | Aktuellen Spin überspringen, der Gewinn zählt trotzdem |
 | `!lootverlauf` | Die letzten 10 Gewinne einblenden |
 | `!topf Zahl Preis` | Los-Topf starten |
 | `!topfziehen` | Gewinner ziehen |
 | `!topfstop` | Los-Topf ohne Ziehung abbrechen |
+
+Nach `!lootaus` laufen schon wartende Spins noch zu Ende. Subs aus dieser Zeit werden später nicht
+nachgeholt. `!loot Name`, `!loottest` und der Los-Topf funktionieren weiter. Der Schalter bleibt auch
+nach einem Neustart von OBS so. War die Verlauf-Seite beim Umschalten nicht offen, den Befehl einfach
+noch einmal schreiben, sonst zeigt sie falsche Gewinne an.
 
 ## Tests
 

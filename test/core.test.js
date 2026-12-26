@@ -116,3 +116,12 @@ test("Los-Topf: Ziehung ist fair und unabhängig von der Reihenfolge", () => {
   }
   for (const u of users) assert.ok(Math.abs(hits[u] / n - 0.2) < 0.02, `${u}: ${hits[u] / n}`);
 });
+
+test("!lootaus schaltet nur Subs ab und ist Mods vorbehalten", () => {
+  assert.deepEqual(C.commandFromChat(chat("mod=1", "!lootaus")), { type: "enable", on: false });
+  assert.deepEqual(C.commandFromChat(chat("mod=1", "!LootAn")), { type: "enable", on: true });
+  assert.equal(C.commandFromChat(chat("mod=0", "!lootaus")), null);
+  assert.equal(C.spinFromMessage(notice("msg-id=sub;id=1;display-name=Anna"), {}, false), null);
+  assert.equal(C.spinFromMessage(notice("msg-id=subgift;id=1;display-name=Anna"), {}, false), null);
+  assert.equal(C.spinFromMessage(chat("mod=1;id=2", "!loot Ben"), {}, false).name, "Ben");
+});

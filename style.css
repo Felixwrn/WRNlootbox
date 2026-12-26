@@ -76,6 +76,7 @@ body.test { background: #4b5560; }
 #history li { display: flex; justify-content: space-between; gap: 24px; padding: 10px 0; }
 #history li span:last-child { color: var(--c); text-align: right; }
 
+#notice { position: absolute; left: 50%; top: 3.7vh; transform-origin: 50% 0; padding: 18px 34px; white-space: nowrap; font-size: 40px; background: var(--ink); border-bottom: 8px solid var(--warn); border-radius: 12px; }
 #error { position: absolute; left: 0; right: 0; top: 0; padding: 20px; background: #b3001b; color: #fff; }
 #testbar { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 20px; align-items: center; font-size: 24px; }
 #testbar button { font: inherit; font-weight: 800; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--warn); color: var(--ink); cursor: pointer; }
