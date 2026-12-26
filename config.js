@@ -33,7 +33,7 @@ window.LOOTBOX_CONFIG = {
     // (Chat-Befehl /followers). false = jeder darf mitmachen.
     nurFollower: true,
     // Zahl, wenn du beim Starten keine angibst
-    zahl: 42,
+    zahl: 999,
     // Preis, wenn du beim Starten keinen angibst. Leer lassen ("") = der
     // Gewinner bekommt automatisch einen Lootbox-Spin.
     preis: "",
