@@ -104,6 +104,7 @@ Browserquellen mit Breite 1920 und Höhe 1080:
 | --- | --- |
 | Start | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=start` |
 | Pause | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=pause` |
+| Verbindung unterbrochen | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=unterbrochen` |
 | Ende | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=ende` |
 | Just Chatting | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=chatting` |
 | Gaming | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=gaming` |

@@ -1,4 +1,4 @@
-// Fertige Szenen: szene.html?szene=start | pause | ende | chatting | gaming
+// Fertige Szenen: szene.html?szene=start | pause | unterbrochen | ende | chatting | gaming
 (function () {
   "use strict";
   const Core = window.LootCore;
@@ -10,6 +10,7 @@
   const SCENES = {
     start: { titel: "Gleich geht’s los", text: "Hol dir was zu trinken und mach’s dir bequem", minuten: 5, chat: true },
     pause: { titel: "Kurze Pause", text: "Bin gleich wieder da", chat: true },
+    unterbrochen: { titel: "Verbindung unterbrochen", text: "Bleib dran, ich bin gleich wieder da", chat: true },
     ende: { titel: "Danke fürs Zuschauen!", text: `Bis zum nächsten Mal auf twitch.tv/${channel}` },
     chatting: { titel: "Just Chatting", text: `twitch.tv/${channel}`, chat: true, kamera: true },
     gaming: { kamera: true },
