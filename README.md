@@ -107,13 +107,16 @@ Browserquellen mit Breite 1920 und Höhe 1080:
 | Verbindung unterbrochen | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=unterbrochen` |
 | Ende | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=ende` |
 | Just Chatting | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=chatting` |
+| Podcast | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=podcast` |
 | Gaming | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=gaming` |
 
-Die Kamera liegt bei Just Chatting und Gaming **unter** der Browserquelle:
+Die Kamera liegt bei Just Chatting, Podcast und Gaming **unter** der Browserquelle:
 
 | Szene | Position | Größe |
 | --- | --- | --- |
 | Just Chatting | 72 / 72 | 1280 × 720 |
+| Podcast, du (links) | 60 / 136 | 864 × 486 |
+| Podcast, Gast (rechts) | 996 / 136 | 864 × 486 |
 | Gaming, unten links | 49 / 761 | 480 × 270 |
 | Gaming, unten rechts | 1391 / 761 | 480 × 270 |
 | Gaming, oben links | 49 / 49 | 480 × 270 |
@@ -126,6 +129,7 @@ Zusätze für die Adresse, jeweils mit `&` angehängt:
 - `&titel=Text` und `&text=Text` eigene Texte
 - `&chat=aus` ohne Chat
 - `&ecke=unten-rechts` anderer Platz der Kamera bei Gaming (sonst oben links)
+- `&gast=Name` Namensschild vom Gast bei Podcast
 - `&name=Text` Namensschild am Kamerarahmen, `&name=` blendet es aus
 
 ## Tests

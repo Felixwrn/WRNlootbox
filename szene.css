@@ -48,13 +48,28 @@ h1 { font-size: 150px; font-weight: 800; line-height: 1; overflow-wrap: anywhere
 #empty { color: var(--soft); }
 
 /* Just Chatting: Kamera 1280 x 720 bei 72 / 72 liegt unter dem Rahmen */
-.chatting #stage, .gaming #stage { background: transparent; }
+.chatting #stage, .gaming #stage, .podcast #stage { background: transparent; }
 .chatting #ground { left: 48px; top: 48px; width: 1328px; height: 768px; background: none; border-radius: 76px; box-shadow: 0 0 0 1920px var(--green); }
 .chatting #cam { position: absolute; left: 48px; top: 48px; width: 1328px; height: 768px; border: 0; }
 .chatting header { left: 48px; top: 840px; width: 1328px; height: 192px; padding: 0 230px 0 52px; display: flex; flex-direction: column; justify-content: center; background: var(--deep); border-radius: 40px; }
 .chatting h1 { font-size: 84px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chatting #text { margin-top: 0; font-size: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chatting #crate { left: 1170px; top: 852px; width: 164px; }
+
+/* Podcast: zwei Kameras, je 864 x 486 bei 60 / 136 und 996 / 136, unter den Rahmen.
+   Jede Hälfte ist eine grüne Fläche mit einem Loch für die Kamera. */
+.half { display: none; }
+.podcast #ground { display: none; }
+.podcast .half { display: block; position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }
+.podcast .half + .half { left: 960px; }
+.podcast .half::before { content: ""; position: absolute; left: 44px; top: 120px; width: 896px; height: 518px; border-radius: 51px; box-shadow: 0 0 0 1080px var(--green); }
+.podcast .half + .half::before { left: 20px; }
+.podcast #cam, .podcast #cam2 { position: absolute; left: 44px; top: 120px; width: 896px; height: 518px; border: 0; }
+.podcast #cam2 { left: 980px; }
+.podcast header { left: 44px; top: 698px; width: 1832px; height: 262px; padding: 0 340px 0 64px; display: flex; flex-direction: column; justify-content: center; background: var(--deep); border-radius: 44px; }
+.podcast h1 { font-size: 104px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podcast #text { margin-top: 0; font-size: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podcast #crate { left: 1580px; top: 716px; width: 226px; }
 
 /* Gaming: nur die Kamera, 480 x 270, sonst bleibt das Spiel frei */
 .gaming #ground, .gaming header, .gaming #crate { display: none; }

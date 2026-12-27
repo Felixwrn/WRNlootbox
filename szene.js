@@ -1,4 +1,4 @@
-// Fertige Szenen: szene.html?szene=start | pause | unterbrochen | ende | chatting | gaming
+// Fertige Szenen: szene.html?szene=start | pause | unterbrochen | ende | chatting | gaming | podcast
 (function () {
   "use strict";
   const Core = window.LootCore;
@@ -14,6 +14,7 @@
     ende: { titel: "Danke fürs Zuschauen!", text: `Bis zum nächsten Mal auf twitch.tv/${channel}` },
     chatting: { titel: "Just Chatting", text: `twitch.tv/${channel}`, chat: true, kamera: true },
     gaming: { kamera: true },
+    podcast: { titel: "WRN Podcast", text: `twitch.tv/${channel}`, kamera: true },
   };
   const wanted = String(query.get("szene")).toLowerCase();
   const id = Object.hasOwn(SCENES, wanted) ? wanted : "start";
@@ -33,6 +34,10 @@
     const name = query.get("name");
     $("cam").src = "facecam.html" + (name === null ? "" : "?name=" + encodeURIComponent(name));
     $("cam").hidden = false;
+    if (id === "podcast") {
+      $("cam2").src = "facecam.html?name=" + encodeURIComponent(query.get("gast") ?? "Gast");
+      $("cam2").hidden = false;
+    }
     if (id === "gaming") {
       const match = /^(oben|unten)-(links|rechts)$/.exec(query.get("ecke"));
       const [y, x] = match ? match.slice(1) : ["oben", "links"];
