@@ -26,12 +26,12 @@ h1 { font-size: 150px; font-weight: 800; line-height: 1; overflow-wrap: anywhere
 /* Verbindung unterbrochen: Balken suchen nacheinander nach Empfang */
 #signal { display: none; }
 .unterbrochen #signal { position: absolute; left: 100px; top: 590px; height: 300px; display: flex; align-items: flex-end; gap: 26px; }
-#signal i { width: 92px; border-radius: 22px; background: var(--lime); animation: suchen 2.4s infinite; }
+#signal i { width: 92px; border-radius: 22px; background: var(--lime); opacity: .22; animation: suchen 2.4s infinite; }
 #signal i:nth-child(1) { height: 28%; }
 #signal i:nth-child(2) { height: 52%; animation-delay: .3s; }
 #signal i:nth-child(3) { height: 76%; animation-delay: .6s; }
 #signal i:nth-child(4) { height: 100%; animation-delay: .9s; }
-@keyframes suchen { 0%, 45% { opacity: 1; } 55%, 95% { opacity: .22; } 100% { opacity: 1; } }
+@keyframes suchen { 0%, 45%, 100% { opacity: .22; } 12%, 28% { opacity: 1; } }
 
 .ende header { width: 1000px; }
 .ende h1 { font-size: 180px; }
