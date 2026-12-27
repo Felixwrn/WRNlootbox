@@ -7,8 +7,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="klee" viewBox="-54 -54 108 108">
+    <g transform="rotate(45)">
+      <path id="blatt" d="M0 -3C-9 -13 -27 -20 -27 -35C-27 -48 -9 -52 0 -40C9 -52 27 -48 27 -35C27 -20 9 -13 0 -3Z"/>
+      <use href="#blatt" transform="rotate(90)"/><use href="#blatt" transform="rotate(180)"/><use href="#blatt" transform="rotate(270)"/>
+    </g>
+  </symbol>
+</svg>
 <div id="refresh"></div>
 <div id="raffle" hidden>
+  <svg class="klee"><use href="#klee"/></svg>
   <h2>Los-Topf</h2>
   <p>Schreib <b id="raffle-number"></b> in den Chat</p>
   <p id="raffle-prize"></p>
@@ -17,15 +26,29 @@
 <div id="stage" class="idle">
   <div id="crate" aria-hidden="true">
     <div class="glow"></div>
-    <div class="lid"><i></i></div>
-    <div class="box"><i></i><b>WRN</b></div>
+    <svg class="box" viewBox="0 0 300 200">
+      <path fill="#0c4a30" d="M16 0H284V168Q284 196 256 196H44Q16 196 16 168Z"/>
+      <path fill="#17794b" d="M16 0H222V196H44Q16 196 16 168Z"/>
+      <path fill="#052317" opacity=".45" d="M16 0H284V20H16Z"/>
+      <path fill="#9be15d" d="M48 0H80V196H48Z"/><path fill="#6dbb3c" d="M220 0H252V196H220Z"/>
+      <text x="150" y="150" text-anchor="middle">WRN</text>
+    </svg>
+    <svg class="lid" viewBox="0 0 300 130">
+      <path fill="#12643e" d="M4 124V76Q4 12 68 12H232Q296 12 296 76V124Z"/>
+      <path fill="#23955c" d="M4 92V76Q4 12 68 12H232Q296 12 296 76V92Q292 40 232 40H68Q8 40 4 92Z"/>
+      <path fill="#c4f58a" d="M48 124V15Q58 12 68 12H80V124Z"/><path fill="#9be15d" d="M220 124V12H232Q242 12 252 15V124Z"/>
+      <path fill="#9be15d" d="M4 104H296V124H4Z"/>
+      <circle cx="150" cy="88" r="42" fill="#052317"/>
+      <use href="#klee" x="116" y="54" width="68" height="68" fill="#c4f58a"/>
+    </svg>
   </div>
   <section id="panel">
+    <svg class="klee"><use href="#klee"/></svg>
     <header><strong id="who"></strong><span id="what"></span><em id="waiting"></em></header>
     <div id="window"><div id="reel"></div><div id="needle"></div></div>
     <footer id="result"><span id="rarity"></span><strong id="prize"></strong></footer>
   </section>
-  <section id="history"><h2>Letzte Gewinne</h2><ol></ol></section>
+  <section id="history"><svg class="klee"><use href="#klee"/></svg><h2>Letzte Gewinne</h2><ol></ol></section>
   <canvas id="sparks" width="1920" height="1080"></canvas>
 </div>
 <p id="notice" role="status" hidden></p>

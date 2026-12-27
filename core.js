@@ -130,7 +130,7 @@
 
   // Farbe und Name für die Anzeige; undefined, wenn unbekannt
   function rarityOf(prize, cfg) {
-    if (prize.topf) return { name: "Los-Topf", farbe: "#ffc800" };
+    if (prize.topf) return { name: "Los-Topf", farbe: "#9be15d" };
     return Object.hasOwn(cfg.seltenheiten, prize.seltenheit) ? cfg.seltenheiten[prize.seltenheit] : undefined;
   }
 
