@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WRN Facecam-Rahmen</title>
+<style>
+@font-face { font-family: "Asap Condensed"; font-weight: 800; src: url(fonts/asap-condensed-latin-800-normal.woff2) format("woff2"); }
+/* --u ist 1px bei der Quellengröße 664x384 und wächst mit der Quelle mit */
+:root { --u: calc(100vmin / 384); --deep: #052317; --green: #17794b; --lime: #9be15d; --mint: #f2fbe9; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: transparent; }
+#frame { position: absolute; inset: 0; border-radius: calc(38 * var(--u)); overflow: hidden; }
+/* Rand und Bänder liegen nur im Rahmen, die Mitte bleibt durchsichtig */
+#edge { position: absolute; inset: 0; border: calc(16 * var(--u)) solid var(--green); border-radius: inherit; }
+#edge::after { content: ""; position: absolute; inset: 0; border: calc(4 * var(--u)) solid var(--deep); border-radius: calc(22 * var(--u)); }
+i { position: absolute; width: calc(26 * var(--u)); height: calc(16 * var(--u)); background: var(--lime); }
+i.l { left: calc(64 * var(--u)); }
+i.r { right: calc(64 * var(--u)); }
+i.t { top: 0; }
+i.b { bottom: 0; }
+#name { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); max-width: 64%; padding: calc(7 * var(--u)) calc(28 * var(--u)) calc(9 * var(--u)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 calc(30 * var(--u))/1.15 "Asap Condensed", "Arial Narrow", sans-serif; color: var(--mint); background: var(--deep); border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="edge"></div>
+  <i class="l t"></i><i class="r t"></i><i class="l b"></i><i class="r b"></i>
+  <p id="name">Felixwrn</p>
+</div>
+<script>
+  // facecam.html?name=Text ändert das Namensschild, ?name= blendet es aus
+  const name = new URLSearchParams(location.search).get("name");
+  if (name !== null) {
+    document.getElementById("name").textContent = name;
+    document.getElementById("name").hidden = !name.trim();
+  }
+</script>
+</body>
+</html>

@@ -89,6 +89,13 @@ nachgeholt. `!loot Name`, `!loottest` und der Los-Topf funktionieren weiter. Der
 nach einem Neustart von OBS so. War die Verlauf-Seite beim Umschalten nicht offen, den Befehl einfach
 noch einmal schreiben, sonst zeigt sie falsche Gewinne an.
 
+## Facecam-Rahmen
+
+`https://felixwrn.github.io/WRNlootbox/facecam.html` als Browserquelle mit Breite 664 und Höhe 384
+anlegen und über die Kamera ziehen. Die Kamera auf 640 × 360 stellen und 12 Pixel nach rechts und
+unten versetzen, dann verschwinden ihre Ecken unter dem Rand. Andere Größen gehen auch, der Rahmen
+passt sich der Quelle an. `?name=Text` ändert das Namensschild, `?name=` blendet es aus.
+
 ## Tests
 
 `node --test`
