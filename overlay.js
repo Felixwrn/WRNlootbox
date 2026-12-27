@@ -93,8 +93,7 @@
       .forEach((f, i) => tone(f, 0.5, { delay: i * 0.1, gain: 0.5 })),
   };
 
-  // ---------- Kleeblätter ----------
-  const LEAF = new Path2D("M0 -3C-9 -13 -27 -20 -27 -35C-27 -48 -9 -52 0 -40C9 -52 27 -48 27 -35C27 -20 9 -13 0 -3Z");
+  // ---------- Konfetti ----------
   function burst(color, count) {
     const canvas = $("sparks");
     const ctx = canvas.getContext("2d");
@@ -103,7 +102,7 @@
       const angle = Math.random() * Math.PI * 2;
       const speed = 300 + Math.random() * 900;
       return { x: 960, y: mid, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 300,
-        size: 0.25 + Math.random() * 0.45, spin: Math.random() * 10, color: [color, "#9be15d", "#f2fbe9"][Math.floor(Math.random() * 3)] };
+        size: 12 + Math.random() * 16, spin: Math.random() * 10, color: [color, "#9be15d", "#f2fbe9"][Math.floor(Math.random() * 3)] };
     });
     const start = performance.now();
     let last = start;
@@ -122,9 +121,7 @@
         ctx.translate(p.x, p.y);
         ctx.rotate(p.spin * age * 4);
         ctx.fillStyle = p.color;
-        ctx.scale(p.size, p.size);
-        ctx.translate(0, 26);
-        ctx.fill(LEAF);
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
         ctx.restore();
       }
       ctx.globalAlpha = 1;

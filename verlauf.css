@@ -9,8 +9,7 @@ header, main { max-width: 860px; margin: 0 auto; }
 header { position: relative; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 40px 0; margin-bottom: 20px; }
 header::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--green); }
 html { overflow-x: hidden; }
-h1 { display: flex; align-items: center; gap: 16px; font-size: 48px; font-weight: 800; line-height: 1; }
-.klee { flex: none; width: 72px; height: 72px; fill: var(--lime); }
+h1 { font-size: 48px; font-weight: 800; line-height: 1; }
 input { font: inherit; width: 260px; max-width: 100%; padding: 11px 22px; color: var(--mint); background: var(--deep); border: 2px solid #4f9a6d; border-radius: 999px; }
 input::placeholder { color: var(--soft); }
 input:focus-visible { outline: 3px solid var(--lime); outline-offset: 1px; }
@@ -26,4 +25,4 @@ time { color: #3c6650; font-variant-numeric: tabular-nums; }
 .name, .prize { display: block; }
 #message { padding: 28px 0; font-size: 26px; max-width: 34em; }
 #status { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px; text-align: center; background: var(--deep); color: var(--soft); }
-@media (max-width: 480px) { h1 { font-size: 38px; } .klee { width: 54px; height: 54px; } input { width: 100%; } header { padding: 24px 0; } }
+@media (max-width: 480px) { h1 { font-size: 38px; } input { width: 100%; } header { padding: 24px 0; } }

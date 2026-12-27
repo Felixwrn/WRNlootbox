@@ -30,12 +30,8 @@ body.test { background: #6d7a86; }
 #crate text { font-weight: 800; font-size: 74px; fill: var(--mint); }
 #crate .glow { position: absolute; inset: 70px 50px 130px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 120px 60px var(--lime); opacity: 0; }
 
-/* Großes Kleeblatt als Hintergrund der Flächen */
-.klee { position: absolute; fill: #14633f; pointer-events: none; }
-
 /* Spin-Fläche */
 #panel { position: absolute; left: 260px; width: 1400px; top: calc(var(--mid) - 215px); height: 430px; opacity: 0; background: var(--green); border-radius: 40px; overflow: hidden; }
-#panel .klee { left: -70px; top: -130px; width: 330px; height: 330px; transform: rotate(-14deg); }
 #panel header { position: relative; display: flex; align-items: center; gap: 16px; padding: 0 44px; height: 96px; white-space: nowrap; }
 #who { font-size: 50px; font-weight: 800; color: var(--lime); }
 #what { font-size: 36px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
@@ -59,7 +55,6 @@ body.test { background: #6d7a86; }
 
 /* Los-Topf */
 #raffle { position: absolute; width: 440px; padding: 28px 32px 26px; background: var(--green); border-radius: 36px; overflow: hidden; }
-#raffle .klee { right: -60px; top: -60px; width: 220px; height: 220px; transform: rotate(12deg); }
 #raffle h2, #raffle > p { position: relative; }
 #raffle h2 { font-size: 32px; font-weight: 800; }
 #raffle > p:nth-of-type(1) { font-size: 38px; margin: 4px 0 14px; }
@@ -70,7 +65,6 @@ body.test { background: #6d7a86; }
 
 /* Verlauf */
 #history { position: absolute; left: 610px; width: 700px; top: 180px; background: var(--green); border-radius: 40px; padding: 36px 40px 40px; opacity: 0; overflow: hidden; }
-#history .klee { right: -70px; top: -90px; width: 300px; height: 300px; transform: rotate(12deg); }
 #history h2, #history ol { position: relative; }
 #history h2 { font-size: 50px; font-weight: 800; margin-bottom: 20px; }
 #history ol { list-style: none; padding: 10px 26px; background: var(--deep); border-radius: 24px; }
