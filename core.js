@@ -217,7 +217,35 @@
     return null;
   }
 
-  const api = { parseIrc, subFromNotice, commandFromChat, spinFromMessage, rarityOf, createRaffle, raffleWin, raffleSpin, hashToUnit, pickPrize, configError };
+  // Chat-Nachricht -> { id, user, name, parts: [{ text, emote? }] } für den Chat im Bild.
+  // Befehle (!…) und Nachrichten aus geteilten Chats anderer Kanäle fallen weg.
+  function chatLine(msg) {
+    if (msg.command !== "PRIVMSG") return null;
+    const t = msg.tags;
+    const text = (msg.params[1] || "").replace(/^\u0001ACTION (.*)\u0001$/, "$1");
+    if (!text.trim() || text.startsWith("!")) return null;
+    if (t["source-room-id"] && t["source-room-id"] !== t["room-id"]) return null;
+    const chars = [...text]; // Twitch zählt ganze Zeichen, auch bei Emojis
+    const spots = (t.emotes || "").split("/").filter(Boolean).flatMap((entry) => {
+      const [emote, places = ""] = entry.split(":");
+      return places.split(",").map((place) => {
+        const [from, to] = place.split("-").map(Number);
+        return { emote, from, to };
+      });
+    }).filter((s) => s.from <= s.to && s.to < chars.length).sort((a, b) => a.from - b.from);
+    const parts = [];
+    let at = 0;
+    for (const { emote, from, to } of spots) {
+      if (from < at) continue;
+      if (from > at) parts.push({ text: chars.slice(at, from).join("") });
+      parts.push({ text: chars.slice(from, to + 1).join(""), emote });
+      at = to + 1;
+    }
+    if (at < chars.length) parts.push({ text: chars.slice(at).join("") });
+    return { id: t.id || "", user: t["user-id"] || "", name: t["display-name"] || msg.prefix.split("!")[0], parts };
+  }
+
+  const api = { parseIrc, chatLine, subFromNotice, commandFromChat, spinFromMessage, rarityOf, createRaffle, raffleWin, raffleSpin, hashToUnit, pickPrize, configError };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LootCore = api;
 })(typeof window === "undefined" ? globalThis : window);

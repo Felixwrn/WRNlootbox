@@ -1,0 +1,51 @@
+@font-face { font-family: "Asap Condensed"; font-weight: 600; src: url(fonts/asap-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Asap Condensed"; font-weight: 800; src: url(fonts/asap-condensed-latin-800-normal.woff2) format("woff2"); }
+:root { --deep: #052317; --green: #0c4a30; --mid: #17794b; --lime: #9be15d; --mint: #f2fbe9; --soft: #b5d9bd; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: transparent; }
+body { font: 600 34px/1.25 "Asap Condensed", "Arial Narrow", sans-serif; color: var(--mint); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--green); }
+#ground { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: var(--deep); }
+header { position: absolute; left: 100px; top: 100px; width: 1220px; }
+h1 { font-size: 150px; font-weight: 800; line-height: 1; overflow-wrap: anywhere; }
+#text { margin-top: 22px; font-size: 52px; color: var(--soft); overflow-wrap: anywhere; }
+#clock { display: block; margin-top: 40px; font-size: 300px; line-height: 1; font-weight: 800; color: var(--lime); font-variant-numeric: tabular-nums; }
+#clock.long { font-size: 190px; }
+#crate { position: absolute; left: 850px; top: 510px; width: 460px; overflow: visible; transform-origin: 50% 100%; animation: wackeln 7s infinite; }
+#crate text { font-weight: 800; font-size: 74px; fill: var(--mint); }
+#shine { opacity: 0; }
+@keyframes wackeln { 0%, 88%, 100% { transform: none; } 90% { transform: rotate(-4deg); } 92% { transform: rotate(4deg); } 94% { transform: rotate(-3deg); } 97% { transform: rotate(2deg); } }
+
+/* Pause: Der Deckel klappt auf und zu */
+.pause #crate { animation: none; }
+.pause #shine { opacity: 1; }
+.pause #lid { transform-origin: 4px 124px; animation: klappen 5s ease-in-out infinite alternate; }
+@keyframes klappen { from { transform: rotate(-3deg); } to { transform: rotate(-12deg); } }
+
+.ende header { width: 1000px; }
+.ende h1 { font-size: 180px; }
+.ende #crate { left: 1170px; top: 350px; width: 610px; }
+
+/* Chat */
+#chat { position: absolute; left: 1400px; top: 48px; width: 472px; height: 984px; display: flex; flex-direction: column; background: var(--mid); border-radius: 40px; overflow: hidden; }
+#chat h2 { padding: 18px 34px 16px; font-size: 42px; font-weight: 800; line-height: 1; }
+/* Neueste Nachricht unten, ältere rutschen oben aus dem Bild */
+#log { flex: 1; min-height: 0; margin: 0 14px 14px; padding: 14px 20px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; overflow: hidden; background: var(--deep); border-radius: 28px; }
+#log p { flex: none; font-size: 31px; line-height: 1.22; overflow-wrap: anywhere; }
+#log b { font-weight: 800; color: var(--lime); }
+#log img { height: 40px; vertical-align: -10px; }
+#empty { color: var(--soft); }
+
+/* Just Chatting: Kamera 1280 x 720 bei 72 / 72 liegt unter dem Rahmen */
+.chatting #stage, .gaming #stage { background: transparent; }
+.chatting #ground { left: 48px; top: 48px; width: 1328px; height: 768px; background: none; border-radius: 76px; box-shadow: 0 0 0 1920px var(--green); }
+.chatting #cam { position: absolute; left: 48px; top: 48px; width: 1328px; height: 768px; border: 0; }
+.chatting header { left: 48px; top: 840px; width: 1328px; height: 192px; padding: 0 230px 0 52px; display: flex; flex-direction: column; justify-content: center; background: var(--deep); border-radius: 40px; }
+.chatting h1 { font-size: 84px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chatting #text { margin-top: 0; font-size: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chatting #crate { left: 1170px; top: 852px; width: 164px; }
+
+/* Gaming: nur die Kamera, 480 x 270, sonst bleibt das Spiel frei */
+.gaming #ground, .gaming header, .gaming #crate { display: none; }
+.gaming #cam { position: absolute; width: 498px; height: 288px; border: 0; }

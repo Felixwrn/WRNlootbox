@@ -125,3 +125,12 @@ test("!lootaus schaltet nur Subs ab und ist Mods vorbehalten", () => {
   assert.equal(C.spinFromMessage(notice("msg-id=subgift;id=1;display-name=Anna"), {}, false), null);
   assert.equal(C.spinFromMessage(chat("mod=1;id=2", "!loot Ben"), {}, false).name, "Ben");
 });
+
+test("Chat im Bild: Emotes, Befehle, geteilter Chat", () => {
+  const line = C.chatLine(chat("id=1;user-id=7;display-name=Anna;emotes=25:3-7,9-13", "😀  Kappa Kappa ok"));
+  assert.deepEqual(line, { id: "1", user: "7", name: "Anna", parts: [
+    { text: "😀  " }, { text: "Kappa", emote: "25" }, { text: " " }, { text: "Kappa", emote: "25" }, { text: " ok" }] });
+  assert.equal(C.chatLine(chat("id=1", "!loot Ben")), null);
+  assert.equal(C.chatLine(chat("id=1;room-id=1;source-room-id=2", "hi")), null);
+  assert.deepEqual(C.chatLine(chat("id=1;display-name=A;emotes=25:0-99", "\u0001ACTION winkt\u0001")).parts, [{ text: "winkt" }]);
+});

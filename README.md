@@ -96,6 +96,37 @@ anlegen und über die Kamera ziehen. Die Kamera auf 640 × 360 stellen und 12 Pi
 unten versetzen, dann verschwinden ihre Ecken unter dem Rand. Andere Größen gehen auch, der Rahmen
 passt sich der Quelle an. `?name=Text` ändert das Namensschild, `?name=` blendet es aus.
 
+## Szenen
+
+Browserquellen mit Breite 1920 und Höhe 1080:
+
+| Szene | Adresse |
+| --- | --- |
+| Start | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=start` |
+| Pause | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=pause` |
+| Ende | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=ende` |
+| Just Chatting | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=chatting` |
+| Gaming | `https://felixwrn.github.io/WRNlootbox/szene.html?szene=gaming` |
+
+Die Kamera liegt bei Just Chatting und Gaming **unter** der Browserquelle:
+
+| Szene | Position | Größe |
+| --- | --- | --- |
+| Just Chatting | 72 / 72 | 1280 × 720 |
+| Gaming, unten links | 49 / 761 | 480 × 270 |
+| Gaming, unten rechts | 1391 / 761 | 480 × 270 |
+| Gaming, oben links | 49 / 49 | 480 × 270 |
+| Gaming, oben rechts | 1391 / 49 | 480 × 270 |
+
+Zusätze für die Adresse, jeweils mit `&` angehängt:
+
+- `&minuten=10` Countdown ab dem Einblenden (Start: 5 Minuten, `0` = aus; geht auch bei Pause)
+- `&um=20:15` Countdown bis zu dieser Uhrzeit
+- `&titel=Text` und `&text=Text` eigene Texte
+- `&chat=aus` ohne Chat
+- `&ecke=unten-rechts` Platz der Kamera bei Gaming
+- `&name=Text` Namensschild am Kamerarahmen, `&name=` blendet es aus
+
 ## Tests
 
 `node --test`

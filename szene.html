@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WRN Szenen</title>
+<link rel="stylesheet" href="szene.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ground"></div>
+  <header>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <strong id="clock" hidden></strong>
+  </header>
+  <svg id="crate" viewBox="0 0 300 295" aria-hidden="true">
+    <ellipse cx="150" cy="291" rx="158" ry="13" fill="#052317" opacity=".5"/>
+    <g transform="translate(0 95)">
+      <path fill="#0c4a30" d="M16 0H284V168Q284 196 256 196H44Q16 196 16 168Z"/>
+      <path fill="#17794b" d="M16 0H222V196H44Q16 196 16 168Z"/>
+      <path fill="#052317" opacity=".45" d="M16 0H284V20H16Z"/>
+      <path fill="#9be15d" d="M48 0H80V196H48Z"/><path fill="#6dbb3c" d="M220 0H252V196H220Z"/>
+      <text x="150" y="150" text-anchor="middle">WRN</text>
+    </g>
+    <path id="shine" fill="#f2fbe9" d="M16 97L290 50V97Z"/>
+    <g id="lid">
+      <path fill="#12643e" d="M4 124V76Q4 12 68 12H232Q296 12 296 76V124Z"/>
+      <path fill="#23955c" d="M4 92V76Q4 12 68 12H232Q296 12 296 76V92Q292 40 232 40H68Q8 40 4 92Z"/>
+      <path fill="#c4f58a" d="M48 124V15Q58 12 68 12H80V124Z"/><path fill="#9be15d" d="M220 124V12H232Q242 12 252 15V124Z"/>
+      <path fill="#9be15d" d="M4 104H296V124H4Z"/>
+      <circle cx="150" cy="88" r="42" fill="#052317"/>
+      <path fill="#c4f58a" d="M150 62A15 15 0 0 1 158 90L163 114H137L142 90A15 15 0 0 1 150 62Z"/>
+    </g>
+  </svg>
+  <iframe id="cam" title="Facecam-Rahmen" scrolling="no" hidden></iframe>
+  <section id="chat" hidden><h2>Chat</h2><div id="log"><p id="empty">Schreib was in den Chat!</p></div></section>
+</div>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="chat.js"></script>
+<script src="szene.js"></script>
+</body>
+</html>
