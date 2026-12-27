@@ -34,7 +34,7 @@
     $("cam").hidden = false;
     if (id === "gaming") {
       const match = /^(oben|unten)-(links|rechts)$/.exec(query.get("ecke"));
-      const [y, x] = match ? match.slice(1) : ["unten", "links"];
+      const [y, x] = match ? match.slice(1) : ["oben", "links"];
       $("cam").style[y === "oben" ? "top" : "bottom"] = "40px";
       $("cam").style[x === "links" ? "left" : "right"] = "40px";
     }

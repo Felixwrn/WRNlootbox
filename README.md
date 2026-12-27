@@ -124,7 +124,7 @@ Zusätze für die Adresse, jeweils mit `&` angehängt:
 - `&um=20:15` Countdown bis zu dieser Uhrzeit
 - `&titel=Text` und `&text=Text` eigene Texte
 - `&chat=aus` ohne Chat
-- `&ecke=unten-rechts` Platz der Kamera bei Gaming
+- `&ecke=unten-rechts` anderer Platz der Kamera bei Gaming (sonst oben links)
 - `&name=Text` Namensschild am Kamerarahmen, `&name=` blendet es aus
 
 ## Tests
